@@ -68,7 +68,7 @@ class DioHelper {
     required String url,
     dynamic requestBody,
     bool isAuthRequired = false,
-    Map<String, dynamic>? query,
+    Map<String, dynamic>? query, required Options options,
   }) async {
     final opts = baseOptions.copyWith(headers: isAuthRequired ? headers : null);
     try {
@@ -112,7 +112,7 @@ class DioHelper {
     required String url,
     dynamic requestBody,
     bool isAuthRequired = false,
-    Map<String, dynamic>? query,
+    Map<String, dynamic>? query, required Options options,
   }) async {
     final opts = baseOptions.copyWith(headers: isAuthRequired ? headers : null);
     try {

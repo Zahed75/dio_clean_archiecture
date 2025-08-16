@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:dio_clean_archiecture/model/create_job_model.dart';
+import 'package:dio_clean_archiecture/model/update_job_model.dart';
 import 'package:dio_clean_archiecture/model/user_model.dart';
 import 'package:dio_clean_archiecture/model/user_posts_model.dart';
 
@@ -43,6 +44,57 @@ class Repository {
 
     return CreateJobModel.fromJson(res.data as Map<String, dynamic>);
   }
-  
+
+
+  Future<UpdateJobModel> updateJob(Object requestBody, String id) async {
+    final res = await _dioHelper.dio.put(
+      'https://reqres.in/api/user/$id',
+      data: requestBody,
+      options: Options(
+        headers: {
+          'x-api-key': 'reqres-free-v1',   // ✅ per-request API key
+          'accept': 'application/json',
+          'content-type': 'application/json',
+        },
+      ),
+    );
+
+    return UpdateJobModel.fromJson(res.data as Map<String, dynamic>);
+  }
+
+
+  Future<UpdateJobModel> patchJob(Object requestBody, String id) async {
+    final res = await _dioHelper.dio.patch(
+      'https://reqres.in/api/user/$id',
+      data: requestBody,
+      options: Options(
+        headers: {
+          'x-api-key': 'reqres-free-v1',   // ✅ per-request API key
+          'accept': 'application/json',
+          'content-type': 'application/json',
+        },
+      ),
+    );
+
+    return UpdateJobModel.fromJson(res.data as Map<String, dynamic>);
+  }
+
+
+
+
+  Future<dynamic> deleteJob(String id) async{
+    var response = await _dioHelper.deleteReq(url: 'https://reqres.in/api/user/$id',
+      options:Options(
+        headers: {
+          'x-api-key': 'reqres-free-v1',
+          'accept': 'application/json',
+          'content-type': 'application/json',
+        }
+      )
+    );
+    return response;
+  }
+
+
 
 }
