@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:dio_clean_archiecture/model/create_job_model.dart';
+import 'package:dio_clean_archiecture/model/file_upload_model.dart';
 import 'package:dio_clean_archiecture/model/update_job_model.dart';
 import 'package:dio_clean_archiecture/model/user_model.dart';
 import 'package:dio_clean_archiecture/model/user_posts_model.dart';
@@ -93,6 +94,17 @@ class Repository {
       )
     );
     return response;
+  }
+
+  Future<UploadFileModel> uploadImage(Object requestBody) async {
+    final response = await _dioHelper.uploadFile(
+      url: 'https://api.escuelajs.co/api/v1/files/upload',
+      requestBody: requestBody,
+    );
+    if (response == null) {
+      throw Exception('Network error during upload');
+    }
+    return UploadFileModel.fromJson(response as Map<String, dynamic>);
   }
 
 

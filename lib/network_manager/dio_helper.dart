@@ -132,29 +132,33 @@ class DioHelper {
 
   Future<dynamic> uploadFile({
     required String url,
-    Object? requestBody,
+    Object? requestBody, // expect FormData
     bool isAuthRequired = false,
   }) async {
-    final Options baseOptions = Options(
+    // Use multipart for FormData; let Dio set the boundary automatically.
+    final options = Options(
       receiveDataWhenStatusError: true,
-      contentType: "application/json",
+      contentType: "multipart/form-data",
       sendTimeout: const Duration(seconds: 10),
       receiveTimeout: const Duration(seconds: 30),
       headers: {'accept': 'application/json'},
     );
 
     try {
-      Response response;
-      if (requestBody == null) {
-        response = await dio.post(url, options: baseOptions);   // ✅ use baseOptions
-      } else {
-        response = await dio.post(url, data: requestBody, options: baseOptions);
-      }
-      return response.data;
-    } catch (error) {
-      return null;
+      final Response res = await dio.post(
+        url,
+        data: requestBody,          // FormData.fromMap(...)
+        options: options,
+      );
+      return res.data;
+    } catch (e) {
+      return null; // consider throwing instead
     }
   }
+
+
+
+
 
 
 }

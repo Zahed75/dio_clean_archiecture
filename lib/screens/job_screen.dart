@@ -91,6 +91,7 @@
 
 import 'dart:io';
 
+import 'package:dio/dio.dart';
 import 'package:dio_clean_archiecture/model/create_job_model.dart';
 import 'package:dio_clean_archiecture/network_manager/repository.dart';
 import 'package:flutter/material.dart';
@@ -164,10 +165,28 @@ class _CreateJobScreenState extends State<CreateJobScreen> {
               height: 50,
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: () {
-                  setState(() {
-                    loading = true;
-                  });
+                onPressed: () async{
+                  if(selectedImage !=null){
+                    setState(() {  loading = true; });
+                    FormData formData=FormData.fromMap({
+                      'file': await MultipartFile.fromFile(selectedImage!.path,filename: fileName),
+                    });
+                    Repository().uploadImage(formData).then((value){
+                      print('Image File${value.location}');
+                      setState(() {
+
+                        loading=false;
+                      });
+                    }).onError((error,stackTrace){
+                      print('Error${error.toString()}');
+                    });
+                  }else{
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text("Please Select Image")));
+                  }
+
+
+
+                  // Create
 
                   // Map params={
                   //   "name":nameController.text,
@@ -183,20 +202,21 @@ class _CreateJobScreenState extends State<CreateJobScreen> {
                   //   });
                   // },
 
-                  Repository()
-                      .deleteJob('640')
-                      .then((value) {
-                        print("Delete Successfully");
-                        setState(() {
-                          loading = false;
-                        });
-                      })
-                      .onError((error, stackTrace) {
-                        print('Error=====>${error.toString()}');
-                        setState(() {
-                          loading = false;
-                        });
-                      });
+                    // DELETE
+                  // Repository()
+                  //     .deleteJob('640')
+                  //     .then((value) {
+                  //       print("Delete Successfully");
+                  //       setState(() {
+                  //         loading = false;
+                  //       });
+                  //     })
+                  //     .onError((error, stackTrace) {
+                  //       print('Error=====>${error.toString()}');
+                  //       setState(() {
+                  //         loading = false;
+                  //       });
+                  //     });
                 },
 
                 child: const Text("Submit"),
