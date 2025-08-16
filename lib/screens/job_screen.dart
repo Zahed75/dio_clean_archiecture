@@ -89,9 +89,12 @@
 //   }
 // }
 
+import 'dart:io';
+
 import 'package:dio_clean_archiecture/model/create_job_model.dart';
 import 'package:dio_clean_archiecture/network_manager/repository.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../model/update_job_model.dart';
 
@@ -104,8 +107,8 @@ class CreateJobScreen extends StatefulWidget {
 
 class _CreateJobScreenState extends State<CreateJobScreen> {
   bool loading = false;
-  final TextEditingController nameController = TextEditingController();
-  final TextEditingController jobController = TextEditingController();
+  File? selectedImage;
+  String? fileName;
 
   @override
   Widget build(BuildContext context) {
@@ -118,6 +121,44 @@ class _CreateJobScreenState extends State<CreateJobScreen> {
         padding: EdgeInsets.all(20),
         child: Column(
           children: [
+            GestureDetector(
+              onTap: () async {
+                ImagePicker imagePicker = ImagePicker();
+                XFile? file = await imagePicker.pickImage(
+                  source: ImageSource.gallery,
+                );
+                if (file != null) {
+                  selectedImage = File(file.path);
+                  fileName = file.name;
+                  setState(() {});
+                }
+              },
+              child: selectedImage == null
+                  ? Container(
+                      height: 200,
+                      margin: const EdgeInsets.only(bottom: 50),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Colors.grey[300],
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text("Select Image"),
+                    )
+                  : Container(
+                      height: 200,
+                      margin: const EdgeInsets.only(bottom: 12),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: Colors.grey[300],
+                        borderRadius: BorderRadius.circular(12),
+
+                        image: DecorationImage(
+                          fit: BoxFit.cover,
+                          image: FileImage(selectedImage!),
+                        ),
+                      ),
+                    ),
+            ),
             const SizedBox(height: 40),
             SizedBox(
               height: 50,
